@@ -1,36 +1,104 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>חדר בריחה, שופטים פרק יז</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Hebrew",sans-serif;background:linear-gradient(160deg,#101827,#27324a);color:#fff;min-height:100vh}
-.wrap{max-width:760px;margin:auto;padding:18px}.card{background:rgba(255,255,255,.96);color:#1c2430;border-radius:22px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-h1{margin:0 0 8px;color:#17365d;font-size:30px}h2{color:#17365d}.muted{color:#5b6b7f}.verse{background:#fff7df;border-right:5px solid #e3b93e;padding:14px;border-radius:12px;line-height:1.8;font-size:18px}
-button{background:#17365d;color:#fff;border:0;border-radius:14px;padding:13px 18px;font-size:17px;cursor:pointer;margin:6px 0;width:100%}button:hover{background:#24507f}
-.choice{background:#eef3f8;color:#17365d;text-align:right}.choice.selected{background:#ffe29a}input{width:100%;padding:14px;border:2px solid #c9d3df;border-radius:14px;font-size:18px;text-align:center}
-.progress{height:12px;background:#dbe4ef;border-radius:99px;overflow:hidden;margin:14px 0}.bar{height:100%;background:#e3b93e;width:0;transition:.3s}
-.hint{background:#eef6ff;padding:12px;border-radius:12px;display:none}.msg{min-height:28px;font-weight:bold}.key{display:inline-block;background:#17365d;color:#ffe29a;padding:5px 10px;border-radius:99px;margin:3px}
-.small{font-size:13px;color:#5b6b7f}.scene{font-size:54px;text-align:center;margin:8px}
-</style></head><body><div class="wrap"><div class="card" id="app"></div>
-<p class="small" style="color:#dbe4ef">טיוטת פיילוט, שופטים פרק יז. כל החידות נפתרות מתוך פסוקי הפרק המוצגים בחדרים.</p></div>
+<title>הפסל בבית מיכה, גרסה 4</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Hebrew",sans-serif;background:#0d1220;color:#fff;min-height:100vh}
+.wrap{max-width:820px;margin:auto;padding:14px}.card{background:#f7f1e3;color:#211a12;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.scene{position:relative;min-height:300px;background:linear-gradient(#1b2a4a 0 55%,#4a3421 55%);overflow:hidden}
+.scene:before{content:"";position:absolute;inset:auto -10% -45% -10%;height:70%;background:radial-gradient(ellipse at center,#7a5732,#3c2817 70%)}
+.moon{position:absolute;top:24px;left:34px;width:58px;height:58px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 45px #ffe9a8}
+.house{position:absolute;bottom:72px;right:50%;transform:translateX(50%);width:250px;height:190px;background:linear-gradient(#8a6844,#654626);border:6px solid #3c2817;border-radius:8px}
+.roof{position:absolute;bottom:252px;right:50%;transform:translateX(50%);width:0;height:0;border-left:155px solid transparent;border-right:155px solid transparent;border-bottom:72px solid #2d1d10}
+.door{position:absolute;bottom:0;right:50%;transform:translateX(50%);width:74px;height:126px;background:#2d1d10;border:5px solid #c99a4a;border-bottom:0;border-radius:38px 38px 0 0}
+.window{position:absolute;top:42px;width:42px;height:52px;background:#ffd76a;border:4px solid #3c2817;border-radius:6px;box-shadow:0 0 28px #ffd76a}.w1{right:28px}.w2{left:28px}
+.actor{position:absolute;bottom:58px;font-size:76px;filter:drop-shadow(0 8px 5px rgba(0,0,0,.5))}.a1{right:8%}.a2{left:8%}
+.hot{position:absolute;z-index:3;border:3px solid #ffe29a;background:rgba(255,226,154,.92);color:#3c2817;border-radius:50%;width:52px;height:52px;font-size:26px;cursor:pointer;box-shadow:0 0 18px #ffe29a;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}.hot.found{background:#7bc47f;border-color:#dff5df;animation:none}
+.body{padding:20px}h1{margin:0;color:#4a2c14;font-size:32px}h2{color:#4a2c14;margin:0 0 8px}.story{font-size:18px;line-height:1.65}.verse{background:#fff;border-right:5px solid #c99a4a;padding:13px;border-radius:12px;line-height:1.8}
+button{background:#4a2c14;color:#fff;border:0;border-radius:14px;padding:13px 16px;font-size:16px;cursor:pointer;margin:5px 0;width:100%}button:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{background:#fff;color:#4a2c14;border:2px solid #d8c39a}.tile.sel{background:#ffe29a;border-color:#c99a4a}.tile.done{background:#dff0dc;border-color:#7bc47f}
+input{width:100%;padding:14px;border:2px solid #d8c39a;border-radius:14px;font-size:18px;text-align:center}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pill{background:#211a12;color:#ffe29a;border-radius:99px;padding:6px 11px;font-size:14px}
+.msg{min-height:30px;font-weight:bold}.clue{background:#fff8df;border:1px dashed #c99a4a;padding:11px;border-radius:12px;margin:8px 0}
+.progress{height:11px;background:#e2d4b8;border-radius:99px;overflow:hidden}.bar{height:100%;background:#c99a4a;transition:.3s}
+.map{position:relative;height:230px;background:linear-gradient(160deg,#d9c58f,#a9824f);border-radius:18px;overflow:hidden}.path{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;width:66px;height:66px;font-size:13px;border-radius:50%;background:#fff8df;color:#4a2c14;border:3px solid #8a6844;font-weight:bold;cursor:pointer}.stop.done{background:#7bc47f;color:#fff}
+.small{font-size:13px;color:#6b5a44}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d8c39a;padding:8px}
+</style></head><body><div class="wrap"><div class="card" id="app"></div><p class="small" style="color:#dbe4ef">גרסה 4, פיילוט שופטים פרק יז. רמת קושי חטיבת ביניים.</p></div>
 <script>
-const rooms=[
-{icon:"🪙",title:"חדר 1, הכסף שנעלם",topic:"עלילה וסדר אירועים",verse:"וַיְהִי־אִישׁ מֵהַר־אֶפְרָיִם וּשְׁמוֹ מִיכָיְהוּ. וַיֹּאמֶר לְאִמּוֹ אֶלֶף וּמֵאָה הַכֶּסֶף אֲשֶׁר לֻקַּח־לָךְ וְאַתְּ אָלִית וְגַם אָמַרְתְּ בְּאָזְנָי הִנֵּה־הַכֶּסֶף אִתִּי אֲנִי לְקַחְתִּיו וַתֹּאמֶר אִמּוֹ בָּרוּךְ בְּנִי לַה׳. וַיָּשֶׁב אֶת־אֶלֶף־וּמֵאָה הַכֶּסֶף לְאִמּוֹ... (שופטים יז, א־ג)",q:"המנעול הראשון נפתח בסכום הכסף שנלקח והושב. מהו הסכום במספרים?",type:"code",answer:"1100",hint:"חפש בפסוק ב את המילים אלף ומאה, וחבר אותן.",key:"1100"},
-{icon:"🔨",title:"חדר 2, אצל הצורף",topic:"כסף ומספרים",verse:"וַתֹּאמֶר אִמּוֹ הַקְדֵּשׁ הִקְדַּשְׁתִּי אֶת־הַכֶּסֶף לַה׳ מִיָּדִי לִבְנִי לַעֲשׂוֹת פֶּסֶל וּמַסֵּכָה... וַתִּקַּח אִמּוֹ מָאתַיִם כֶּסֶף וַתִּתְּנֵהוּ לַצּוֹרֵף וַיַּעֲשֵׂהוּ פֶּסֶל וּמַסֵּכָה וַיְהִי בְּבֵית מִיכָיְהוּ. (שופטים יז, ג־ד)",q:"איזו שרשרת נכונה לפי הפסוקים?",type:"choice",options:["האם נתנה 200 כסף לצורף, הוא עשה פסל ומסכה, והם היו בבית מיכיהו","הצורף נתן 1100 כסף לאם, והיא עשתה אפוד ותרפים","מיכה נתן 10 כסף לצורף, והפסל היה בבית לחם"],answer:0,hint:"עקוב אחרי שלושה פרטים, כמה כסף, למי ניתן, ומה נעשה בו.",key:"200"},
-{icon:"🏠",title:"חדר 3, בית מיכה",topic:"בית מיכה והכהונה",verse:"וְהָאִישׁ מִיכָה לוֹ בֵּית אֱלֹהִים וַיַּעַשׂ אֵפוֹד וּתְרָפִים וַיְמַלֵּא אֶת־יַד אַחַד מִבָּנָיו וַיְהִי־לוֹ לְכֹהֵן. בַּיָּמִים הָהֵם אֵין מֶלֶךְ בְּיִשְׂרָאֵל אִישׁ הַיָּשָׁר בְּעֵינָיו יַעֲשֶׂה. (שופטים יז, ה־ו)",q:"מי היה הכהן בבית מיכה בשלב זה, ומה עשה מיכה לפני כן?",type:"choice",options:["הנער הלוי, אחרי שמיכה נתן לו בגדים","אחד מבניו של מיכה, אחרי שמיכה עשה אפוד ותרפים","הצורף, אחרי שעשה פסל ומסכה"],answer:1,hint:"הנער הלוי עוד לא הגיע בסיפור. חפש בסוף פסוק ה.",key:"אין מלך"},
-{icon:"🧭",title:"חדר 4, הנער בדרך",topic:"דמויות ומניעים",verse:"וַיְהִי־נַעַר מִבֵּית לֶחֶם יְהוּדָה מִמִּשְׁפַּחַת יְהוּדָה וְהוּא לֵוִי וְהוּא גָר־שָׁם. וַיֵּלֶךְ הָאִישׁ מֵהָעִיר מִבֵּית לֶחֶם יְהוּדָה לָגוּר בַּאֲשֶׁר יִמְצָא וַיָּבֹא הַר־אֶפְרַיִם עַד־בֵּית מִיכָה לַעֲשׂוֹת דַּרְכּוֹ. (שופטים יז, ז־ח)",q:"איזה מסלול מתאים לפסוקים?",type:"choice",options:["מהר אפרים לבית לחם, כדי לקנות פסל","מבית לחם יהודה להר אפרים, כדי לגור במקום שימצא","מבית מיכה לבית לחם, כדי להיות כהן אצל אמו"],answer:1,hint:"מצא בפסוק ח את מקום היציאה, המטרה והיעד.",key:"בית לחם"},
-{icon:"🤝",title:"חדר 5, ההסכם",topic:"מסר הפרק",verse:"וַיֹּאמֶר לוֹ מִיכָה שְׁבָה עִמָּדִי וֶהְיֵה־לִי לְאָב וּלְכֹהֵן וְאָנֹכִי אֶתֶּן־לְךָ עֲשֶׂרֶת כֶּסֶף לַיָּמִים וְעֵרֶךְ בְּגָדִים וּמִחְיָתֶךָ... וַיְמַלֵּא מִיכָה אֶת־יַד הַלֵּוִי וַיְהִי־לוֹ הַנַּעַר לְכֹהֵן וַיְהִי בְּבֵית מִיכָה. וַיֹּאמֶר מִיכָה עַתָּה יָדַעְתִּי כִּי־יֵיטִיב ה׳ לִי כִּי הָיָה־לִי הַלֵּוִי לְכֹהֵן. (שופטים יז, י־יג)",q:"המנעול האחרון נפתח במספר הכסף שמיכה הבטיח ללוי. מהו המספר?",type:"code",answer:"10",hint:"חפש בפסוק י, עשרת כסף.",key:"10"}
-];
-let nick="",room=0,attempts={},hints={},start=Date.now(),selected=-1;
+let banner="",nick="",room=0,focus=100,wrong=0,hintsUsed=0,attempts=[0,0,0,0,0],hints=[0,0,0,0,0],keys=[],start=Date.now(),state={};
 const app=document.getElementById('app');
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function startScreen(){app.innerHTML=`<div class="scene">🔐</div><h1>הפסל בבית מיכה</h1><p>חדר בריחה בלשי על שופטים פרק יז. בכל חדר תקראו פסוקים, תאספו ראיות ותפתחו מנעול. אין צורך בידע קודם, כל התשובות נמצאות בפסוקים.</p><p><b>כותבים רק את הכינוי שהמורה נתן לכם, לא שם מלא.</b></p><input id="nick" maxlength="24" placeholder="הכינוי שלי"><button onclick="begin()">מתחילים</button><p class="msg" id="msg"></p>`}
-function begin(){nick=document.getElementById('nick').value.trim();if(!nick){document.getElementById('msg').textContent='צריך לכתוב כינוי כדי להתחיל.';return}start=Date.now();showRoom()}
-function showRoom(){const r=rooms[room];selected=-1;let input=r.type==='code'?`<input id="ans" inputmode="numeric" placeholder="הקוד">`:r.options.map((o,i)=>`<button class="choice" id="c${i}" onclick="pick(${i})">${esc(o)}</button>`).join('');
-app.innerHTML=`<div class="scene">${r.icon}</div><h2>${r.title}</h2><p class="muted">שלום ${esc(nick)}, חדר ${room+1} מתוך ${rooms.length}. נושא, ${r.topic}</p><div class="progress"><div class="bar" style="width:${room/rooms.length*100}%"></div></div><div>${rooms.slice(0,room).map(x=>`<span class="key">מפתח, ${x.key}</span>`).join('')}</div><p class="verse">${r.verse}</p><p><b>${r.q}</b></p>${input}<button onclick="check()">פותחים את המנעול</button><button class="choice" onclick="showHint()">רמז</button><div class="hint" id="hint">${r.hint}</div><p class="msg" id="msg"></p>`}
-function pick(i){selected=i;rooms[room].options.forEach((_,j)=>document.getElementById('c'+j).classList.toggle('selected',j===i))}
-function showHint(){hints[room]=(hints[room]||0)+1;document.getElementById('hint').style.display='block'}
-function check(){const r=rooms[room];attempts[room]=(attempts[room]||0)+1;let ok=r.type==='code'?document.getElementById('ans').value.trim()===r.answer:selected===r.answer;
-if(!ok){document.getElementById('msg').textContent='המנעול לא נפתח. חזרו לפסוק וחפשו את הראיה המדויקת.';return}
-room++;if(room<rooms.length)showRoom();else finish()}
-function finish(){const mins=Math.max(1,Math.round((Date.now()-start)/60000));let rows=rooms.map((r,i)=>`<tr><td>${r.topic}</td><td>${attempts[i]||0}</td><td>${hints[i]||0}</td></tr>`).join('');
-app.innerHTML=`<div class="scene">🏆</div><h1>יצאתם מבית מיכה</h1><p>כל הכבוד ${esc(nick)}. חיברתם את סיפור הכסף, הפסל, בית מיכה והלוי, וסיימתם בכ־${mins} דקות.</p><p>המפתחות שאספתם, ${rooms.map(r=>r.key).join(', ')}.</p><table style="width:100%;border-collapse:collapse"><tr><th>נושא</th><th>ניסיונות</th><th>רמזים</th></tr>${rows}</table><p class="small">בגרסת הפיילוט המלאה הדוח יישלח למורה לפי כינוי ונושא. כאן הוא מוצג במכשיר לצורך בדיקה.</p><button onclick="location.reload()">משחק נוסף</button>`}
+const titles=["הכסף שנעלם","אצל הצורף","בית מיכה","הנער בדרך","ההסכם והדלת האחרונה"];
+const topics=["עלילה וסדר אירועים","כסף ומספרים","בית מיכה והכהונה","דמויות ומניעים","מסר הפרק"];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function hud(){return `<div class="hud"><span class="pill">חוקר, ${esc(nick)}</span><span class="pill">מיקוד, ${focus}</span><span class="pill">מפתחות שנאספו, ${[...keys].sort().join(' ')||'אין עדיין'}</span><span class="pill">חדר ${room+1} מתוך 5</span></div><div class="progress"><div class="bar" style="width:${room/5*100}%"></div></div>`}
+function scene(actors,hotspots){const hues=['linear-gradient(#1b2a4a 0 55%,#4a3421 55%)','linear-gradient(#3a1c10 0 55%,#5c2e12 55%)','linear-gradient(#241a3a 0 55%,#3d2c55 55%)','linear-gradient(#7fb2d9 0 55%,#8a6844 55%)','linear-gradient(#10261c 0 55%,#274a36 55%)'];const props=['🪙','🔥','🗿','🧭','🤝'];return `<div class="scene" style="background:${hues[room]||hues[0]}"><div style="position:absolute;top:14px;right:50%;transform:translateX(50%);font-size:64px;z-index:2;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))">${props[room]||''}</div><div class="moon"></div><div class="roof"></div><div class="house"><div class="window w1"></div><div class="window w2"></div><div class="door"></div></div>${actors.map((a,i)=>`<div class="actor a${i+1}">${a}</div>`).join('')}${hotspots||''}</div>`}
+function shell(html,actors,hotspots){app.innerHTML=scene(actors||["🕵️"],hotspots)+`<div class="body">${hud()}<div id="banner" style="display:${banner?'block':'none'};background:#7a1f1f;color:#fff;padding:10px;border-radius:12px;font-weight:bold;margin:8px 0">${banner}</div><h2>${titles[room]}</h2><p class="msg" id="msg" style="display:none;background:#fff8df;border-radius:10px;padding:8px"></p>${html}</div>`}
+function msg(t){let m=document.getElementById('msg');if(m){m.textContent=t;m.style.display=t?'block':'none';m.scrollIntoView({behavior:'smooth',block:'center'})}}
+function penalize(t){attempts[room]++;wrong++;focus=Math.max(0,focus-8);banner=t+` ניסיון שגוי, מינוס 8 מיקוד. נשארו ${focus}.`;msg(banner);let b=document.getElementById('banner');if(b){b.style.display='block';b.textContent=banner;b.scrollIntoView({behavior:'smooth',block:'center'})}document.querySelectorAll('.pill')[1].textContent='מיקוד, '+focus;
+ if(wrong>=3){msg('המנעול נתקע מניסיונות שגויים. חכו 8 שניות וחשבו על הראיות.');document.querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(()=>{wrong=0;render()},8000)}}
+function hintBtn(levels){return levels.map((h,i)=>`<button class="tile" onclick="useHint(${i})">רמז ${i+1}, עלות ${[5,10,15][i]} מיקוד</button>`).join('')+`<div id="hintbox"></div>`}
+window.useHint=function(i){const costs=[5,10,15];if(focus<costs[i]){msg('אין מספיק מיקוד לרמז הזה.');return}focus-=costs[i];hints[room]++;hintsUsed++;document.getElementById('hintbox').innerHTML=`<div class="clue">${currentHints[i]}</div>`;document.querySelectorAll('.pill')[1].textContent='מיקוד, '+focus};
+let currentHints=[];
+function next(key){keys.push(key);banner='';wrong=0;room++;state={};if(room<5)render();else finish()}
+function startScreen(){app.innerHTML=scene(["🕵️","🏺"])+`<div class="body"><h1>הפסל בבית מיכה</h1><p class="story">לילה בהר אפרים. כסף נעלם, קללה נשמעה באוויר, ובבית אחד עומד פסל חדש. אתם החוקרים. תגלו ראיות בסצנות, תפעילו חפצים, תחברו רמזים ותפתחו חמש דלתות. הסיפור מתקדם רק כשתבינו מה באמת קרה בפרק.</p><p><b>כותבים רק את הכינוי שהמורה נתן לכם, לא שם מלא.</b></p><p>יש לכם 100 נקודות מיקוד. ניסיון שגוי עולה 8, רמז עולה 5 עד 15, ושלושה ניסיונות שגויים תוקעים מנעול.</p><input id="nick" maxlength="24" placeholder="הכינוי שלי"><button onclick="begin()">נכנסים לבית</button><p class="msg" id="msg"></p></div>`}
+window.begin=function(){nick=document.getElementById('nick').value.trim();if(!nick){msg('צריך כינוי כדי להתחיל.');return}start=Date.now();render()};
+function render(){[room1,room2,room3,room4,room5][room]()}
+function room1(){currentHints=["חפשו מי מדבר, אל מי, ומה הוא מודה שעשה.","הסכום מורכב משני מספרים בפסוק ב.","חברו את שני חלקי הסכום, ואז חשבו מה האם עושה במקום לכעוס."];
+ state.found=state.found||new Set();
+ const hot=[["🪙","right:12%;bottom:34%","purse"],["👣","left:18%;bottom:18%","steps"],["🗣️","right:42%;top:16%","voice"]].map(h=>`<button class="hot ${state.found.has(h[2])?'found':''}" style="${h[1]}" onclick="find1('${h[2]}')">${h[0]}</button>`).join('');
+ let clues=[...state.found].map(f=>`<div class="clue">${{purse:"שקית ריקה ועליה סימן כסף. מישהו לקח מכאן סכום גדול.",steps:"עקבות מובילות מחדר האם אל מיכה, לא החוצה מהבית.",voice:"קול האם מהדהד, היא קיללה את מי שלקח את הכסף, ובנה שמע."}[f]}</div>`).join('');
+ let task=state.found.size<3?`<p class="story">הדלת נעולה. געו בשלוש הראיות הזוהרות בסצנה.</p>`:`<p class="verse">וַיֹּאמֶר לְאִמּוֹ אֶלֶף וּמֵאָה הַכֶּסֶף אֲשֶׁר לֻקַּח־לָךְ וְאַתְּ אָלִית וְגַם אָמַרְתְּ בְּאָזְנָי הִנֵּה־הַכֶּסֶף אִתִּי אֲנִי לְקַחְתִּיו וַתֹּאמֶר אִמּוֹ בָּרוּךְ בְּנִי לַה׳. וַיָּשֶׁב אֶת־אֶלֶף־וּמֵאָה הַכֶּסֶף לְאִמּוֹ. (יז, ב־ג)</p>
+ <p class="story">עכשיו חברו את הראיות. מי לקח, כמה, ומה קרה אחרי ההודאה? בחרו את שרשרת האירועים הנכונה, ואז הקלידו את קוד הסכום.</p>
+ <div class="grid">${["מיכה לקח, הודה, האם בירכה אותו, ואז השיב את הכסף","גנב זר לקח, מיכה רדף אחריו, והאם קיללה את מיכה","האם נתנה למיכה, הוא שמר, והיא ביקשה בחזרה"].map((o,i)=>`<button class="tile ${state.sel===i?'sel':''}" onclick="state.sel=${i};room1()">${o}</button>`).join('')}</div>
+ <input id="code" inputmode="numeric" placeholder="קוד הסכום"><button onclick="check1()">מסובבים את המנעול</button>`;
+ shell(clues+task+hintBtn(currentHints),["👩","🧔"],hot)}
+window.find1=function(f){state.found.add(f);room1()};
+window.check1=function(){if(state.sel===0&&document.getElementById('code').value.trim()==='1100'){msg('הדלת נפתחת. האם לא רק סלחה, היא הקדישה את הכסף למטרה שתשנה את הבית.');setTimeout(()=>next('🪙'),900)}else penalize('השרשרת או הקוד אינם מתאימים לראיות.')};
+function room2(){currentHints=["שימו לב, לא כל הכסף שהושב עבר לצורף.","האם לוקחת חלק מהסכום. חפשו את החלק בפסוק ד.","בנו את הסכום ממטבעות של 50 ו־100 בלבד, בלי לעבור אותו."];
+ state.sum=state.sum||0;state.mold=state.mold??-1;
+ shell(`<p class="story">האם אומרת שהקדישה את הכסף לעשות פסל ומסכה. הצורף מחכה, אבל הכור יתפוצץ אם תשימו סכום שגוי. קראו, שקלו כסף במדויק, ובחרו תבנית.</p>
+ <p class="verse">וַתִּקַּח אִמּוֹ מָאתַיִם כֶּסֶף וַתִּתְּנֵהוּ לַצּוֹרֵף וַיַּעֲשֵׂהוּ פֶּסֶל וּמַסֵּכָה וַיְהִי בְּבֵית מִיכָיְהוּ. (יז, ד)</p>
+ <h3>בתוך כור ההתכה יש כעת ${state.sum} כסף</h3><div class="grid">${[50,100,500,900].map(v=>`<button class="tile" onclick="addSilver(${v})">מוסיפים ${v}</button>`).join('')}</div>
+ <button class="tile" onclick="state.sum=0;room2()">מרוקנים את הכור</button>
+ <h3>בחרו תבנית</h3><div class="grid">${["פסל ומסכה","אפוד ותרפים","עגל זהב","מנורה"].map((o,i)=>`<button class="tile ${state.mold===i?'sel':''}" onclick="state.mold=${i};room2()">${o}</button>`).join('')}</div>
+ <button onclick="check2()">יוצקים ופותחים את דלת הסדנה</button>${hintBtn(currentHints)}`,["👩","🔨"])}
+window.addSilver=function(v){state.sum+=v;if(state.sum>1100){penalize('הכור גלש.');state.sum=0}room2()};
+window.check2=function(){if(state.sum===200&&state.mold===0){msg('הפסל והמסכה מוכנים ועוברים לבית מיכיהו.');setTimeout(()=>next('🔨'),900)}else penalize('הסכום או התבנית אינם לפי הפסוק.')};
+function room3(){currentHints=["יש כאן שלושה חפצים או תפקידים, ואחד מהם אדם מהמשפחה.","הנער הלוי עדיין לא הגיע בשלב הזה.","הפסוק האחרון בחדר מסביר את האווירה, מי חסר בישראל."];
+ state.match=state.match||{};state.pick=state.pick??null;
+ const objs=[["🧥","אפוד"],["🗿","תרפים"],["👦","אחד מבניו כהן"],["👑","אין מלך"]];
+ let tiles=objs.map((o,i)=>`<button class="tile ${state.match[i]?'done':''} ${state.pick===i?'sel':''}" onclick="pickObj(${i})" style="font-size:22px">${o[0]}<br><span class="small">${state.match[i]?'✓ זוהה, '+o[1]:'חפץ מסתורי'}</span></button>`).join('');
+ let labels=[2,0,3,1].map(i=>`<button class="tile" onclick="labelObj(${i})">${objs[i][1]}</button>`).join('');
+ shell(`<p class="story">בתוך הבית יש חדר פולחן פרטי. געו בחפץ, ואז בתווית הנכונה. ארבע התאמות נכונות יחשפו למה כל זה יכול לקרות.</p>
+ <p class="verse">וְהָאִישׁ מִיכָה לוֹ בֵּית אֱלֹהִים וַיַּעַשׂ אֵפוֹד וּתְרָפִים וַיְמַלֵּא אֶת־יַד אַחַד מִבָּנָיו וַיְהִי־לוֹ לְכֹהֵן. בַּיָּמִים הָהֵם אֵין מֶלֶךְ בְּיִשְׂרָאֵל אִישׁ הַיָּשָׁר בְּעֵינָיו יַעֲשֶׂה. (יז, ה־ו)</p>
+ <div class="grid">${tiles}</div><h3>תוויות</h3><div class="grid">${labels}</div>${hintBtn(currentHints)}`,["🧔","👦"])}
+window.pickObj=function(i){state.pick=i;room3()};
+window.labelObj=function(i){if(state.pick===null){msg('קודם געו בחפץ בסצנה.');return}if(state.pick===i){state.match[i]=true;state.pick=null;if(Object.keys(state.match).length===4){room3();msg('כל החפצים זוהו. אין מלך, וכל אחד עושה הישר בעיניו. הדלת הבאה נפתחת.');setTimeout(()=>next('👑'),1100);return}}else penalize('התווית לא שייכת לחפץ הזה.');room3()};
+function room4(){currentHints=["עקבו אחרי פעלים של תנועה ומקומות בפסוקים ז עד ט.","הנער מחפש מקום לגור, לא מקום לקנות בו פסל.","שימו לב לשני פרטי זהות, מאין בא ומה שבטו."];
+ state.route=state.route||[];
+ const stops=[["בית לחם יהודה","left:76%;bottom:6%"],["הר אפרים","left:42%;bottom:42%"],["בית מיכה","left:5%;top:6%"],["בית הצורף","left:5%;bottom:6%"]];
+ let map=`<div class="map"><svg class="path" viewBox="0 0 700 230"><path d="M620 195 C500 160 430 120 300 85 C220 62 150 45 70 35" fill="none" stroke="#4a2c14" stroke-width="5" stroke-dasharray="10 8"/></svg>${stops.map((s,i)=>`<button class="stop ${state.route.includes(i)?'done':''}" style="${s[1]}" onclick="routeTap(${i})">${s[0]}</button>`).join('')}</div>`;
+ shell(`<p class="story">דפיקה בדלת. נער זר הגיע מרחוק. שחזרו את מסלולו על המפה לפי סדר הפסוקים, רק המקומות שמופיעים בהם.</p>
+ <p class="verse">וַיְהִי־נַעַר מִבֵּית לֶחֶם יְהוּדָה מִמִּשְׁפַּחַת יְהוּדָה וְהוּא לֵוִי וְהוּא גָר־שָׁם. וַיֵּלֶךְ הָאִישׁ מֵהָעִיר מִבֵּית לֶחֶם יְהוּדָה לָגוּר בַּאֲשֶׁר יִמְצָא וַיָּבֹא הַר־אֶפְרַיִם עַד־בֵּית מִיכָה לַעֲשׂוֹת דַּרְכּוֹ. וַיֹּאמֶר לוֹ מִיכָה מֵאַיִן תָּבוֹא וַיֹּאמֶר אֵלָיו לֵוִי אָנֹכִי מִבֵּית לֶחֶם יְהוּדָה וְאָנֹכִי הֹלֵךְ לָגוּר בַּאֲשֶׁר אֶמְצָא. (יז, ז־ט)</p>
+ ${map}<p>המסלול שבחרתם, ${state.route.map(i=>stops[i][0]).join(' ← ')||'עוד לא התחלתם'}</p>
+ <button class="tile" onclick="state.route=[];room4()">מתחילים מסלול מחדש</button><button onclick="check4()">מגיעים לדלת</button>${hintBtn(currentHints)}`,["🧳","🧔"])}
+window.routeTap=function(i){if(!state.route.includes(i))state.route.push(i);room4()};
+window.check4=function(){if(JSON.stringify(state.route)==='[0,1,2]'){msg('הנער הלוי מבית לחם הגיע לבית מיכה, מחפש מקום לגור.');setTimeout(()=>next('🧭'),900)}else penalize('המסלול כולל תחנה שגויה או סדר שגוי.')};
+function room5(){currentHints=["חפשו בפסוק י מה מיכה נותן ומה הוא מבקש בתמורה.","אל תערבבו בין סכומי הפרק, 1100, 200, ועכשיו סכום קטן בהרבה.","שחזרו בראש את סדר האירועים מהחדר הראשון ועד כאן."];
+ state.offer=state.offer||new Set();state.seq=state.seq||[];
+ const cards=["להיות לאב ולכהן","עשרת כסף לימים","ערך בגדים","מחיה","מאתיים כסף","להיות בן במקום הבן","פסל חדש","בית בבית לחם"];
+ let grid=cards.map((c,i)=>`<button class="tile ${state.offer.has(i)?'sel':''}" onclick="toggleOffer(${i})">${c}</button>`).join('');
+ let seqTiles=["🔨","🪙","🧭","👑"].map((s,i)=>`<button class="tile" style="font-size:30px" onclick="seqTap('${s}')">${s}</button>`).join('');
+ shell(`<p class="story">מיכה רוצה שהנער יישאר. הרכיבו על שולחן ההסכם רק את ארבעת חלקי ההצעה שבפסוק י. אחר כך סדרו את ארבעת המפתחות לפי סדר הסיפור כדי לפתוח את הדלת האחרונה.</p>
+ <p class="verse">וַיֹּאמֶר לוֹ מִיכָה שְׁבָה עִמָּדִי וֶהְיֵה־לִי לְאָב וּלְכֹהֵן וְאָנֹכִי אֶתֶּן־לְךָ עֲשֶׂרֶת כֶּסֶף לַיָּמִים וְעֵרֶךְ בְּגָדִים וּמִחְיָתֶךָ... וַיְמַלֵּא מִיכָה אֶת־יַד הַלֵּוִי וַיְהִי־לוֹ הַנַּעַר לְכֹהֵן... וַיֹּאמֶר מִיכָה עַתָּה יָדַעְתִּי כִּי־יֵיטִיב ה׳ לִי כִּי הָיָה־לִי הַלֵּוִי לְכֹהֵן. (יז, י־יג)</p>
+ <div class="grid">${grid}</div><h3>סדר המפתחות</h3><p style="font-size:28px">${state.seq.join(' ')||'טרם נבחר'}</p><div class="grid">${seqTiles}</div>
+ <button class="tile" onclick="state.seq=[];room5()">מאפסים סדר מפתחות</button><button onclick="check5()">פותחים את הדלת האחרונה</button>${hintBtn(currentHints)}`,["🧔","🧳"])}
+window.toggleOffer=function(i){state.offer.has(i)?state.offer.delete(i):state.offer.add(i);room5()};
+window.seqTap=function(s){if(!state.seq.includes(s))state.seq.push(s);room5()};
+window.check5=function(){const offer=[...state.offer].sort().join(',');if(offer==='0,1,2,3'&&state.seq.join('')==='🪙🔨👑🧭'){next('🤝')}else penalize('ההסכם או סדר המפתחות אינם מדויקים.')};
+function finish(){const mins=Math.max(1,Math.round((Date.now()-start)/60000));
+ let rows=topics.map((t,i)=>`<tr><td>${t}</td><td>${attempts[i]}</td><td>${hints[i]}</td></tr>`).join('');
+ app.innerHTML=scene(["🏆","🕵️"])+`<div class="body"><h1>יצאתם מבית מיכה</h1><p class="story">כל הכבוד ${esc(nick)}. פתרתם את תעלומת הכסף, עקבתם אחרי הפסל, זיהיתם את בית הפולחן הפרטי, שחזרתם את דרך הלוי והרכבתם את ההסכם. מיכה בטוח שייטיב לו ה׳ כי הלוי לכהן לו, אבל אתם כבר יודעים לשאול, האם זה באמת הישר, או רק הישר בעיניו.</p>
+ <p>מיקוד שנותר, ${focus} מתוך 100. זמן, כ־${mins} דקות.</p><table><tr><th>נושא</th><th>ניסיונות שגויים</th><th>רמזים</th></tr>${rows}</table>
+ <p class="small">בגרסת כיתה הדוח יישלח למורה לפי כינוי ונושא, עם ציון לפי התקנון. כאן הוא מוצג במכשיר לבדיקה.</p><button onclick="location.reload()">משחק נוסף</button></div>`}
 startScreen();
 </script></body></html>
